@@ -16,3 +16,13 @@ Next.js dashboard for the LLM gateway. It supports Better Auth sign-in, provider
 4. Open [http://localhost:3000](http://localhost:3000), create an account or sign in, connect a provider, and create a gateway key.
 
 The gateway key is only displayed once. Keep it available for the playground, which sends requests to the backend's `/v1/chat/completions` endpoint.
+
+## Frontend structure
+
+- `app/` contains the root route, document layout, and global design tokens/styles.
+- `components/layout/` contains the authenticated workspace shell, navigation, and header.
+- `components/pages/` contains the overview, provider management, API keys, and playground screens.
+- `components/providers/`, `components/tokens/`, `components/auth/`, and `components/ui/` contain focused forms and reusable interface elements.
+- `components/portal-provider.tsx` owns session and workspace state; `lib/api.ts` and `lib/types.ts` keep API transport and contracts separate from presentation.
+
+The dashboard uses `NEXT_PUBLIC_API_URL` for the backend origin. The checked-in `.env.example` points to `http://127.0.0.1:4000`; when the variable is omitted, the dashboard uses the hosted Lattice API.
